@@ -34,7 +34,8 @@ def _validate_config(config: dict):
     if "sites" not in config or not config["sites"]:
         raise ConfigError("Missing or empty 'sites' section")
 
-    valid_types = {"woocommerce_api", "woocommerce_sitemap", "api", "zoho", "static", "custom"}
+    valid_types = {"woocommerce_api", "woocommerce_sitemap", "api", "zoho", "static", "custom",
+                   "member_directory_api", "playwright"}
 
     for site_name, site_cfg in config["sites"].items():
         if not isinstance(site_cfg, dict):

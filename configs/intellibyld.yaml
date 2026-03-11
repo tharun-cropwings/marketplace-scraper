@@ -1,26 +1,86 @@
-# Intellibyld — Logistics marketplace scraper config (stub)
+# Intellibyld — Green Building Council member directory scrapers
+# No DB seeding — outputs JSON + CSV only
 
 project: intellibyld
 data_dir: data/intellibyld
 
-# seeder: marketplace_scraper.seeders.mssql_seeder.MssqlSeeder
-# database:
-#   server: your-server.database.windows.net
-#   database: intellibyld-db
-#   user: admin
-#   password: CHANGE_ME
+# No seeder needed — CSV/JSON output only
 
 categories:
   default: General
-  keywords:
-    - keywords: ["packaging", "box", "carton"]
-      category: Packaging
-    - keywords: ["vehicle", "truck", "transport"]
-      category: Transport
+  keywords: []
 
 sites:
-  # Add logistics marketplace sites here
-  # example-logistics-store:
-  #   type: woocommerce_sitemap
-  #   base_url: https://logistics-store.example.com
-  #   delay: [0.5, 1.0]
+  # ── SGBC (Singapore Green Building Council) ─────────────────────
+  # REST API at api.sgbc.online — 450+ members, structured JSON
+  sgbc:
+    type: member_directory_api
+    base_url: https://web.sgbc.online/public/memberdirectory
+    source_name: Singapore Green Building Council (SGBC)
+    delay: [0.1, 0.3]
+
+    api_endpoints:
+      list: https://api.sgbc.online/memberships_v1/membership
+      method: POST
+      params:
+        action: getPublicMemberDirectory
+
+    api_headers:
+      Authorization: allow
+      Content-Type: application/json
+      x-api-key: SicgiMG19lagbR6Ugf6dy19f66tDAUoz9OlwVbju
+
+    api_body:
+      itemsPerPage: 1000
+      page: 1
+      keyword: ""
+      type: All
+      tier: ""
+      category: ""
+      alphabetical: ""
+      sorted: ""
+
+    response_path: data
+    total_key: totalNoOfItems
+
+    field_map:
+      company_name: name
+      website: website
+      country: country
+      registration_number: uen
+      membership_type: membershipType
+      membership_status: membershipStatus
+      membership_tier: membershipTier
+      organization_category: orgCategory
+      date_joined: dateJoined
+      expiry_date: expiryDate
+      member_since_years: memberSince
+      is_sme: isSme
+      is_founding_member: foundingMember
+      is_established_member: establishedMember
+      is_corporate_member: corporateMember
+      sgbc_member_id: id
+      sgbc_company_id: companyId
+
+    detail_url_template: "https://web.sgbc.online/public/memberdirectory/{companyId}"
+    breakdown_field: organization_category
+
+  # ── Emirates GBC (UAE Green Building Council) ───────────────────
+  # WordPress behind Cloudflare — requires Playwright
+  # First run: set headless: false, solve Cloudflare manually
+  # Subsequent runs: set headless: true to reuse saved cookies
+  egbc:
+    type: playwright
+    base_url: https://emiratesgbc.org
+    source_name: Emirates Green Building Council (EmiratesGBC)
+    headless: false
+    cloudflare_wait: 90
+    parse_mode: auto
+
+    pages:
+      - url: /corporate-membership-form-submitted/corporate-industry-partner/
+        label: Corporate Industry Partner
+      - url: /corporate-membership-form-submitted/corporate-strategic-partner/
+        label: Corporate Strategic Partner
+      - url: /corporate-membership-form-submitted/corporate-general-member/
+        label: Corporate General Member

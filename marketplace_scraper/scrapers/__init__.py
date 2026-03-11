@@ -4,6 +4,7 @@ from marketplace_scraper.scrapers.woocommerce import WooCommerceApiScraper, WooC
 from marketplace_scraper.scrapers.api_scraper import ApiScraper
 from marketplace_scraper.scrapers.zoho_commerce import ZohoCommerceScraper
 from marketplace_scraper.scrapers.static_scraper import StaticScraper
+from marketplace_scraper.scrapers.member_directory import MemberDirectoryApiScraper, PlaywrightScraper
 
 SCRAPER_REGISTRY = {
     "woocommerce_api": WooCommerceApiScraper,
@@ -11,6 +12,8 @@ SCRAPER_REGISTRY = {
     "api": ApiScraper,
     "zoho": ZohoCommerceScraper,
     "static": StaticScraper,
+    "member_directory_api": MemberDirectoryApiScraper,
+    "playwright": PlaywrightScraper,
 }
 
 
