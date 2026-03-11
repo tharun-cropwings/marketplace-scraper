@@ -1,0 +1,32 @@
+# OpenMarket — Agricultural marketplace scraper config (stub)
+
+project: openmarket
+data_dir: data/openmarket
+
+# seeder: marketplace_scraper.seeders.mssql_seeder.MssqlSeeder
+# database:
+#   server: your-server.database.windows.net
+#   database: openmarket-db
+#   user: admin
+#   password: CHANGE_ME
+
+categories:
+  default: General
+  keywords:
+    - keywords: ["fertilizer", "urea", "dap"]
+      category: Fertilizers
+    - keywords: ["pesticide", "insecticide", "herbicide"]
+      category: Pesticides
+    - keywords: ["seed", "grain"]
+      category: Seeds
+    - keywords: ["tool", "equipment"]
+      category: Farm Equipment
+
+sites:
+  # Add agricultural marketplace sites here
+  # example-agri-store:
+  #   type: woocommerce_api
+  #   base_url: https://agri-store.example.com
+  #   delay: [1.0, 2.0]
+  #   category_map:
+  #     fertilizers: Fertilizers

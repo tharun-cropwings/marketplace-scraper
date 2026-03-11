@@ -1,0 +1,66 @@
+# Example marketplace scraper config
+# Copy this and customize for your project
+
+project: my-project
+data_dir: data/my-project
+
+# Optional: seeder for DB seeding
+# seeder: marketplace_scraper.seeders.mssql_seeder.MssqlSeeder
+
+# Optional: database connection (required if seeder is configured)
+# database:
+#   server: your-server.database.windows.net
+#   database: your-database
+#   user: your-user
+#   password: your-password
+
+# Category classification rules (first match wins)
+categories:
+  default: Uncategorized
+  keywords:
+    - keywords: ["electronics", "circuit"]
+      category: Electronics
+    - keywords: ["accessory", "mount"]
+      category: Accessories
+
+# Sites to scrape
+sites:
+  # WooCommerce site with Store API
+  my-woocommerce-site:
+    type: woocommerce_api
+    base_url: https://example-store.com
+    api_url: https://example-store.com/wp-json/wc/store/v1/products
+    delay: [1.0, 2.0]
+    known_brands: ["BrandA", "BrandB"]
+    default_brand: Example Store
+    category_map:
+      motors: Motors
+      batteries: Batteries
+
+  # WooCommerce site via sitemap scraping
+  # my-wc-sitemap-site:
+  #   type: woocommerce_sitemap
+  #   base_url: https://another-store.com
+  #   delay: [0.5, 1.0]
+  #   workers: 3
+
+  # REST API site
+  # my-api-site:
+  #   type: api
+  #   base_url: https://api-store.com
+  #   api_endpoints:
+  #     list: https://api-store.com/api/products
+  #     detail: https://api-store.com/api/product-details
+  #     detail_method: POST
+  #     detail_id_field: id
+
+  # Static products (React SPA, no scrapeable pages)
+  # my-static-site:
+  #   type: static
+  #   base_url: https://spa-store.com
+  #   lead_based: true
+  #   products:
+  #     - name: Product A
+  #       brand: Brand A
+  #       category: Electronics
+  #       description: "A great product"

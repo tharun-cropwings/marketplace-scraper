@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "marketplace-scraper"
+version = "1.0.0"
+description = "Config-driven multi-site product scraper framework"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "CropWings", email = "tharun@cropwings.com"}]
+dependencies = [
+    "requests>=2.31",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+    "PyYAML>=6.0",
+    "pymssql>=2.2",
+]
+
+[project.scripts]
+marketplace-scraper = "marketplace_scraper.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["marketplace_scraper*"]

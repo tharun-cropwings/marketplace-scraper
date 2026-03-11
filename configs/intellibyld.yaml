@@ -1,0 +1,26 @@
+# Intellibyld — Logistics marketplace scraper config (stub)
+
+project: intellibyld
+data_dir: data/intellibyld
+
+# seeder: marketplace_scraper.seeders.mssql_seeder.MssqlSeeder
+# database:
+#   server: your-server.database.windows.net
+#   database: intellibyld-db
+#   user: admin
+#   password: CHANGE_ME
+
+categories:
+  default: General
+  keywords:
+    - keywords: ["packaging", "box", "carton"]
+      category: Packaging
+    - keywords: ["vehicle", "truck", "transport"]
+      category: Transport
+
+sites:
+  # Add logistics marketplace sites here
+  # example-logistics-store:
+  #   type: woocommerce_sitemap
+  #   base_url: https://logistics-store.example.com
+  #   delay: [0.5, 1.0]

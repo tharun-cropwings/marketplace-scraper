@@ -1,0 +1,503 @@
+project: cropwings
+data_dir: data/cropwings
+
+seeder: marketplace_scraper.seeders.mssql_seeder.MssqlSeeder
+
+database:
+  server: cw-dev-database-server.database.windows.net
+  database: cw-staging-database
+  user: cw-dev-database-server-admin
+  password: "Qtz$pdzBrP$a17U4"
+  port: 1433
+  tds_version: "7.3"
+
+lead_based_categories:
+  - Agricultural Sprayers
+  - Mapping & Survey Drones
+
+parent_categories:
+  lead_based: Complete Drone Systems
+  default: Drone Parts & Accessories
+
+categories:
+  default: Drone Frames
+  keywords:
+    # Specific first — order matters, first match wins
+    - keywords: ["flight controller", "autopilot", "fc ", "f.c.", "pixhawk", "jiyi", "k3a", "k++", "aerofc", "cuav v5"]
+      category: Flight Controllers
+    - keywords: ["transmitter", "remote control", "rc controller", "ground station", "receiver", "radio"]
+      category: Flight Controllers
+    - keywords: ["propeller", "prop ", "folding prop", "blade"]
+      category: Propellers
+    - keywords: ["battery", "lipo", "li-ion", "mah", "22000mah", "16000mah", "charger"]
+      category: Battery
+    - keywords: ["frame", "e610p", "e616p", "e410p", "e416p", "g410", "g610", "g420", "g620", "g430", "g630", "e620p",
+                  "nazgul", "geprc", "ct30", "iflight"]
+      category: Drone Frames
+    - keywords: ["motor", "xrotor", "x6 ", "x8 ", "x9 ", "x11", "x13", "x15", "t-motor", "eaglepower",
+                  "brushless motor", "esc", "propulsion"]
+      category: Motors
+    - keywords: ["pump", "nozzle", "spraying system", "spray", "centrifugal nozzle", "aerosol"]
+      category: Tank Pumps
+    - keywords: ["tank", "spray tank"]
+      category: Spray Tanks
+    - keywords: ["pipe", "fitting", "connector set", "pipe fixing", "t-joint", "y-connector", "piping kit"]
+      category: Pump Pipes & Fittings
+    - keywords: ["sensor", "radar", "lidar", "multispectral", "flow sensor", "gps", "gnss", "rtk"]
+      category: Sensors
+    - keywords: ["camera", "gimbal", "gimble", "fpv camera", "tracking module", "zoom", "a8 mini"]
+      category: Sensors
+    - keywords: ["carbon fiber", "cf rod", "cf tube"]
+      category: Carbon Fiber Rods
+    - keywords: ["landing gear", "landing tube", "retractable gear"]
+      category: Landing Gears
+    - keywords: ["connector", "amass", "xt60", "xt90", "as150", "qs8", "quick-connect"]
+      category: Connectors
+    - keywords: ["wire", "cable", "silicon wire", "awg"]
+      category: Connectors
+    - keywords: ["nut", "bolt", "screw", "hardware kit", "mounting"]
+      category: Nuts & Bolts
+    - keywords: ["pmu", "power module", "pdb", "bec", "voltage regulator"]
+      category: PMU Units
+    - keywords: ["discharger", "discharge", "battery analyzer"]
+      category: Battery Discharge
+    - keywords: ["agriculture drone", "agri drone", "sprayer drone", "agras", "krishi", "kisan drone", "spraying drone"]
+      category: Agricultural Sprayers
+    - keywords: ["mapping drone", "survey drone", "surveillance"]
+      category: Mapping & Survey Drones
+
+sites:
+  svad:
+    type: api
+    base_url: https://svad.in
+    delay: [0.3, 0.5]
+    api_endpoints:
+      list: https://auth.svad.in/prod/user/getproducts
+      detail: https://auth.svad.in/prod/user/productdetails
+      detail_method: POST
+      detail_id_field: id
+    field_map:
+      name: productname
+      price: price
+      image: full_image
+      category: category
+      id: productID
+      old_price: oldprice
+      discount: discount
+    product_url_template: "{base_url}/store/{name}/{id}"
+    detail_fields:
+      description: description
+      model: model
+      weight: weight
+      color: color
+      status: status
+      features: features
+      specifications: Specifications
+      whats_in_box: box
+      dimensions: dimentations
+      image: image
+      sku: new_productID
+    known_brands: ["SVAD"]
+    default_brand: SVAD
+    category_map:
+      "FRAME ACCESSORIES": Drone Frames
+      "EFT FRAME ACCESSORIES": Drone Frames
+      "FRAMES": Drone Frames
+      "SPRAYING SYSTEM": Tank Pumps
+      "BATTERIES & CHARGERS": Battery
+      "REMOTE & FC ACCESSORIES": Flight Controllers
+      "MOTOR ACCESSORIES": Motors
+    seller:
+      firstName: Sri Vigneshwara
+      lastName: Drones
+      phone: "+919154275732"
+      tradeName: SVAD
+      legalName: Sri Vigneshwara Agricultural Drone
+      gstin: 36AADCS1234R1ZT
+      regNumber: U72200TG2020PTC111222
+      address:
+        line1: "Naveen General Stores, H.No: 7-5-63/3/1, Pangal Road"
+        city: Nalgonda
+        state: Telangana
+        pincode: "508001"
+
+  bharatskytech:
+    type: woocommerce_sitemap
+    base_url: https://bharatskytech.com
+    sitemap_url: https://bharatskytech.com/product-sitemap.xml
+    delay: [0.4, 0.7]
+    workers: 3
+    known_brands:
+      - Hobbywing
+      - SIYI
+      - Skydroid
+      - SkyDroid
+      - JIYI
+      - Herewin
+      - EFT
+      - SkyRC
+      - SKYRC
+      - T-Motor
+      - Tattu
+      - mPower
+      - DJI
+      - Amass
+      - CUAV
+      - Holybro
+      - Foxeer
+      - Radiomaster
+      - BetaFPV
+      - GEPRC
+      - iFlight
+      - IFLIGHT
+      - GNB
+      - Emax
+      - HGLRC
+    default_brand: Bharat Skytech
+    category_map:
+      motor: Motors
+      battery: Battery
+      charger: Battery
+      "fc & radars": Flight Controllers
+      "flight controller": Flight Controllers
+      "rc & transmitters": Flight Controllers
+      "remote controller": Flight Controllers
+      transmitter: Flight Controllers
+      payloads: Sensors
+      "drone frame parts": Drone Frames
+      "eft drone frame parts": Drone Frames
+      "amass connectors": Connectors
+      "drone amass connectors": Connectors
+      electricals: Connectors
+      "drone electricals": Connectors
+      "drone motor": Motors
+      "drone battery": Battery
+      "drone payloads": Sensors
+      "ag drone flight controllers radars": Flight Controllers
+      "ag drone remote controllers transmitters": Flight Controllers
+      propeller: Propellers
+      camera: Sensors
+      pump: Tank Pumps
+      nozzle: Tank Pumps
+      tank: Spray Tanks
+      spray: Tank Pumps
+      radar: Sensors
+    seller:
+      firstName: Bharat
+      lastName: Skytech
+      phone: "+919713131329"
+      tradeName: Bharat Skytech
+      legalName: Bharat Skytech Pvt Ltd
+      gstin: 07AABCB9876R1ZQ
+      regNumber: U72200DL2023PTC456789
+      address:
+        line1: "Thakral Corporation, Sector 18"
+        city: Gurugram
+        state: Haryana
+        pincode: "122015"
+
+  skykart:
+    type: woocommerce_api
+    base_url: https://skykart.in
+    api_url: https://skykart.in/wp-json/wc/store/v1/products
+    delay: [1.0, 2.0]
+    skip_categories: ["parts", "segments", "shop", "agriculture", "consumer", "enterprise"]
+    known_brands:
+      - DJI
+      - Hobbywing
+      - SIYI
+      - JIYI
+      - Skydroid
+      - SkyDroid
+      - SkyRC
+      - SKYRC
+      - Tattu
+      - Herewin
+      - EFT
+      - T-Motor
+      - Amass
+      - Benewake
+      - CUAV
+      - Holybro
+      - TBS
+      - Caddx
+      - RunCam
+      - Foxeer
+      - BetaFPV
+      - GEPRC
+      - iFlight
+      - IFLIGHT
+      - Radiomaster
+      - GNB
+      - Emax
+      - HGLRC
+      - mPower
+      - SkySmart
+      - VK
+    default_brand: Skykart
+    category_map:
+      "motors and propellers": Motors
+      motors: Motors
+      propellers: Propellers
+      "batteries and chargers": Battery
+      battery: Battery
+      charger: Battery
+      "flight controllers": Flight Controllers
+      autopilots: Flight Controllers
+      "receivers and transmitters": Flight Controllers
+      receivers: Flight Controllers
+      transmitters: Flight Controllers
+      "remote controllers": Flight Controllers
+      "frames and accessories": Drone Frames
+      frames: Drone Frames
+      "drone frames": Drone Frames
+      payloads: Sensors
+      cameras: Sensors
+      gimbals: Sensors
+      sensors: Sensors
+      lidar: Sensors
+      radar: Sensors
+      gps: Sensors
+      electronics: Connectors
+      connectors: Connectors
+      pumps: Tank Pumps
+      nozzles: Tank Pumps
+      "spray systems": Tank Pumps
+      tanks: Spray Tanks
+      "landing gear": Landing Gears
+      agriculture: Agricultural Sprayers
+      consumer: Drone Frames
+      enterprise: Drone Frames
+    seller:
+      firstName: Sky
+      lastName: Kart
+      phone: "+919876543210"
+      tradeName: Skykart
+      legalName: Skykart India
+      gstin: 27AADCS7890R1ZK
+      regNumber: U72200MH2023PTC567890
+      address:
+        line1: "Drone Hub, Technology Park"
+        city: Mumbai
+        state: Maharashtra
+        pincode: "400001"
+
+  aerogcs:
+    type: woocommerce_sitemap
+    base_url: https://store.aerogcs.com
+    sitemap_url: https://store.aerogcs.com/product-sitemap.xml
+    sitemap_url_filter: "/product/"
+    delay: [1.5, 2.5]
+    workers: 1
+    known_brands:
+      - PDRL
+      - AeroGCS
+      - DJI
+      - Hobbywing
+      - SIYI
+      - JIYI
+      - Skydroid
+      - SkyRC
+      - T-Motor
+      - Tattu
+      - Herewin
+      - EFT
+      - Amass
+      - Benewake
+      - CUAV
+      - Holybro
+      - TBS
+      - Caddx
+      - RunCam
+      - Foxeer
+      - BetaFPV
+      - GEPRC
+      - iFlight
+      - Radiomaster
+    default_brand: PDRL
+    category_map:
+      "flight controller": Flight Controllers
+      "flight controllers": Flight Controllers
+      autopilot: Flight Controllers
+      navigation: Sensors
+      "remote controller": Flight Controllers
+      "remote control": Flight Controllers
+      transmitter: Flight Controllers
+      software: Drone Frames
+      subscription: Drone Frames
+      gcs: Flight Controllers
+      motor: Motors
+      battery: Battery
+      frame: Drone Frames
+      propeller: Propellers
+      sensor: Sensors
+      camera: Sensors
+      connector: Connectors
+    seller:
+      firstName: PDRL
+      lastName: AeroGCS
+      phone: "+917770013322"
+      tradeName: AeroGCS Store
+      legalName: PDRL Technologies Pvt Ltd
+      gstin: 27AADCP1234R1ZN
+      regNumber: U72200MH2018PTC123456
+      address:
+        line1: "6th & 7th Floor, Royale Arc Avenue, ITI Signal"
+        city: Nashik
+        state: Maharashtra
+        pincode: "422007"
+
+  uavmarketplace:
+    type: zoho
+    base_url: https://www.uavmarketplace.in
+    sitemap_url: https://www.uavmarketplace.in/sitemap.xml
+    product_path: "/products/"
+    delay: [0.15, 0.3]
+    workers: 4
+    known_brands:
+      - CADDX
+      - GEPRC
+      - GNB
+      - RADIOMASTER
+      - Radiomaster
+      - SEAGULL
+      - IFLIGHT
+      - iFlight
+      - T-MOTOR
+      - T-Motor
+      - HOBBYWING
+      - Hobbywing
+      - SUNNYSKY
+      - SunnySky
+      - LDARC
+      - PALADIN
+      - Foxeer
+      - FOXEER
+      - Emax
+      - EMAX
+      - HGLRC
+      - BetaFPV
+      - BETAFPV
+      - DJI
+      - EFT
+      - CUAV
+      - Jumper
+      - ADTi
+      - Jiyi
+      - JIYI
+      - Gemfan
+      - GEMFAN
+      - TBS
+      - Holybro
+      - HOLYBRO
+      - Matek
+      - MATEK
+      - RunCam
+      - RUNCAM
+      - FlySky
+    default_brand: UAV Marketplace
+    category_map:
+      agriculture_frames: Drone Frames
+      multirotors_frames: Drone Frames
+      fpv_frames: Drone Frames
+      fixed_wing_frames: Drone Frames
+      vtols_frames: Drone Frames
+      fpv_motors: Motors
+      multirotors_motors: Motors
+      fixed_wing_motors: Motors
+      servo_motors: Motors
+      flight_controllers: Flight Controllers
+      eletronic_speed_controllers: Motors
+      pdb_bec_voltage_regulators: PMU Units
+      sensors_gps_gnss_rtk: Sensors
+      fixed_wing_propellers: Propellers
+      multirotors_propellers: Propellers
+      fpv_propellers: Propellers
+      camera_triggers: Sensors
+      camera_gimbles: Sensors
+      cameras: Sensors
+      goggles_screens: Sensors
+      video_transmitters_vtx: Sensors
+      receivers: Flight Controllers
+      telemetry_module: Flight Controllers
+      transmitters: Flight Controllers
+      radio_accessories: Flight Controllers
+      radio_antena: Flight Controllers
+      transmitter_module: Flight Controllers
+      wires: Connectors
+      cables: Connectors
+      connectors: Connectors
+      tools: Nuts & Bolts
+      hardware_accessories: Nuts & Bolts
+      chargers_and_power_supplies: Battery Discharge
+      charger_accessories: Battery Discharge
+      lithium_polymer: Battery
+      lithium_ion: Battery
+      solid_state: Battery
+      s_lipo: Battery
+    seller:
+      firstName: UAV
+      lastName: Marketplace
+      phone: "+919922335565"
+      tradeName: UAV Marketplace
+      legalName: UAV Marketplace India
+      gstin: 27AADCU1234R1ZM
+      regNumber: U72200MH2022PTC345678
+      address:
+        line1: Pune Technology Park
+        city: Pune
+        state: Maharashtra
+        pincode: "411057"
+
+  sagdrone:
+    type: static
+    base_url: https://www.sagdronetechnologies.com
+    lead_based: true
+    known_brands: ["Herewin", "Hobbywing", "SIYI", "SkyDroid", "JiYi", "OkCell", "SAG Drone Technologies"]
+    default_brand: SAG Drone Technologies
+    products:
+      - name: Herewin 14S 22000mAh Smart Battery
+        brand: Herewin
+        category: Battery
+        description: "Herewin 14S 22000mAh high-voltage smart battery for heavy-lift agricultural drones. Features integrated BMS for cell monitoring and protection."
+      - name: Herewin 14S 30000mAh Smart Battery
+        brand: Herewin
+        category: Battery
+        description: "Herewin 14S 30000mAh extended capacity smart battery for professional agricultural drone operations."
+      - name: Flash Q20 Agriculture Drone
+        brand: SAG Drone Technologies
+        category: Agricultural Sprayers
+        description: "Flash Q20 20-litre agricultural spraying drone system. Complete drone solution for professional spraying operations."
+      - name: Hobbywing 8L Brushless Pump
+        brand: Hobbywing
+        category: Tank Pumps
+        description: "Hobbywing 8L brushless water pump for agricultural drone spraying systems. High flow rate with reliable performance."
+      - name: JiYi K++ V2 Flight Controller
+        brand: JiYi
+        category: Flight Controllers
+        description: "JiYi K++ V2 advanced agricultural flight controller with GPS. Supports precision agriculture operations."
+      - name: OkCell 12S Battery Pack
+        brand: OkCell
+        category: Battery
+        description: "OkCell 12S high-performance battery pack for agricultural drone applications."
+      - name: SIYI A8 Mini Gimbal Camera
+        brand: SIYI
+        category: Sensors
+        description: "SIYI A8 Mini 4K 8MP ultra HD 6X digital zoom gimbal camera for enterprise drones and FPV systems."
+      - name: SkyDroid T12 Agriculture Transmitter
+        brand: SkyDroid
+        category: Flight Controllers
+        description: "SkyDroid T12 agriculture transmitter RC controller for drone applications including agriculture."
+    seller:
+      firstName: SAG
+      lastName: Drone Technologies
+      phone: "+918977776019"
+      tradeName: SAG Drone Technologies
+      legalName: SAG Drone Technologies Pvt Ltd
+      gstin: 37AADCS5678R1ZL
+      regNumber: U72200AP2021PTC789012
+      address:
+        line1: Road No 1
+        city: Guntur
+        state: Andhra Pradesh
+        pincode: "522001"
