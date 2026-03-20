@@ -16,6 +16,7 @@ dependencies = [
     "lxml>=5.0",
     "PyYAML>=6.0",
     "pymssql>=2.2",
+    "pydantic>=2.7",
 ]
 
 [project.scripts]
@@ -23,3 +24,7 @@ marketplace-scraper = "marketplace_scraper.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["marketplace_scraper*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,93 @@
+{
+  "project": "training",
+  "source": "marketplace-scraper",
+  "batch_id": "scraper-20260321T041000-fixture01",
+  "sync_timestamp": "2026-03-21T04:10:00+00:00",
+  "total_records": 2,
+  "training_centers": [
+    {
+      "dgca_approval_number": "RPTO-PAV-001",
+      "official_name": "Pavaman Aviation Pvt Ltd",
+      "status": "Active",
+      "approval_date": "2024-01-15",
+      "valid_until": "2026-01-14",
+      "display_name": "Pavaman Aviation",
+      "description": "DGCA-approved RPTO in Hyderabad offering hands-on drone pilot training.",
+      "address": {
+        "full_address": "Hyderabad, Telangana",
+        "city": "Hyderabad",
+        "state": "Telangana",
+        "pin": "",
+        "country": "India"
+      },
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "contact_phone": "+91-9876543210",
+      "contact_email": "info@pavaman.in",
+      "website_url": "https://www.pavaman.in",
+      "facilities": [
+        "Hands-on flying practice",
+        "Simulator",
+        "Expert instructors",
+        "Certified training drones",
+        "Career support"
+      ],
+      "fleet_info": {
+        "drone_models": [],
+        "notes": ""
+      },
+      "gallery_urls": [],
+      "courses": [
+        {
+          "name": "Remote Pilot Certificate (RPC)",
+          "dgca_category": "Small",
+          "course_type": "InitialTraining",
+          "duration_days": 5,
+          "fee_amount": 25000.0,
+          "fee_currency": "INR",
+          "prerequisites": ["Age 18+", "10th Pass", "Medical Fitness"],
+          "includes_exam_prep": false,
+          "is_active": true,
+          "data_source": "Scraper"
+        },
+        {
+          "name": "Agriculture Drone Pilot Training",
+          "course_type": "InitialTraining",
+          "duration_days": 5,
+          "fee_currency": "INR",
+          "prerequisites": [],
+          "includes_exam_prep": false,
+          "is_active": true,
+          "data_source": "Scraper"
+        }
+      ],
+      "data_source": "DgcaRegistry",
+      "last_scraped_at": "2026-03-21T04:10:00+00:00",
+      "is_verified_by_admin": false
+    },
+    {
+      "dgca_approval_number": "",
+      "official_name": "Aarav Unmanned Systems Private Limited",
+      "status": "Active",
+      "address": {
+        "full_address": "Shri Jagadguru Chandrasekharanatha Swamiji Institute of Technology, Chikkaballapur, Karnataka - 562101",
+        "city": "Chikkaballapur",
+        "state": "Karnataka",
+        "pin": "562101",
+        "country": "India"
+      },
+      "location": {},
+      "facilities": [],
+      "fleet_info": {
+        "drone_models": [],
+        "notes": ""
+      },
+      "courses": [],
+      "data_source": "DgcaRegistry",
+      "last_scraped_at": "2026-03-21T04:10:00+00:00",
+      "is_verified_by_admin": false
+    }
+  ]
+}

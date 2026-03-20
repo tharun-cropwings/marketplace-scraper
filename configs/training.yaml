@@ -1,0 +1,106 @@
+# Training pipeline config for DGCA RPTO registry + per-site enrichment scrapers.
+#
+# Pipeline flow:
+#   1. Scrape DGCA registry → canonical RPTO records
+#   2. Scrape individual RPTO websites → enrichment data
+#   3. Merge enrichment into canonical (never overwrite canonical fields)
+#   4. Diff against previous run → flag new/updated/stale records
+#   5. Sync merged payload to cw-app backend
+#
+# Run:
+#   marketplace-scraper -c configs/training.yaml                  # full scrape
+#   marketplace-scraper -c configs/training.yaml -s dgca_registry # registry only
+#   python -m pipeline.sync_to_backend -c configs/training.yaml   # merge + sync
+
+project: training
+data_dir: data/training
+
+backend:
+  mode: stub  # stub | api | graphql
+  target: cropwings-rpto
+  output_format: json
+  # api_url: https://cropwings-api.azurewebsites.net/api/training/ingest
+  # api_key_env: CW_SCRAPER_API_KEY
+
+categories:
+  default: RPTO
+  keywords: []
+
+# Staleness: enrichment data older than this gets flagged
+staleness_threshold_days: 30
+
+sites:
+  # ──────────────────────────────────────────────────
+  # CANONICAL SOURCE: DGCA official RPTO registry
+  # Schedule: weekly
+  # ──────────────────────────────────────────────────
+  dgca_registry:
+    type: custom
+    scraper_class: scrapers.dgca_registry.DgcaRegistryScraper
+    base_url: https://digitalsky.dgca.gov.in
+    registry_url: https://digitalsky.dgca.gov.in/training-organizations
+    seed_file: data/training/dgca_rpto_seed.json
+    delay: [0.2, 0.4]
+
+  # ──────────────────────────────────────────────────
+  # ENRICHMENT: Per-RPTO website scrapers
+  # Schedule: daily for batch info, weekly for static content
+  # ──────────────────────────────────────────────────
+
+  pavaman:
+    type: custom
+    scraper_class: scrapers.enrichment.pavaman.PavamanRptoScraper
+    base_url: https://www.pavaman.in/rpto-training/
+    website: https://www.pavaman.in
+    display_name: Pavaman Aviation Pvt Ltd
+    city: Hyderabad
+    state: Telangana
+    delay: [0.3, 0.6]
+
+  drone_destination:
+    type: custom
+    scraper_class: scrapers.enrichment.drone_destination.DroneDestinationRptoScraper
+    base_url: https://dronedestination.com/
+    website: https://dronedestination.com
+    display_name: Drone Destination Pvt. Ltd.
+    delay: [0.3, 0.6]
+
+  droneacharya:
+    type: custom
+    scraper_class: scrapers.enrichment.droneacharya.DroneAcharyaRptoScraper
+    base_url: https://droneacharya.com/
+    website: https://droneacharya.com
+    display_name: DroneAcharya Aerial Innovations Pvt. Ltd.
+    city: Nashik
+    state: Maharashtra
+    delay: [0.3, 0.6]
+
+  india_drone_academy:
+    type: custom
+    scraper_class: scrapers.enrichment.india_drone_academy.IndiaDroneAcademyRptoScraper
+    base_url: https://indiadroneacademy.com/
+    website: https://indiadroneacademy.com
+    display_name: India Drone Academy
+    city: Hyderabad
+    state: Telangana
+    delay: [0.3, 0.6]
+
+  flytech:
+    type: custom
+    scraper_class: scrapers.enrichment.flytech.FlytechRptoScraper
+    base_url: https://flytechaviation.com/
+    website: https://flytechaviation.com
+    display_name: Flytech Aviation Academy
+    city: ""
+    state: ""
+    delay: [0.3, 0.6]
+
+  avi_drones:
+    type: custom
+    scraper_class: scrapers.enrichment.avi_drones.AviDronesRptoScraper
+    base_url: https://avidrones.in/
+    website: https://avidrones.in
+    display_name: AVI Drones Tech Solutions Pvt. Ltd.
+    city: Hyderabad
+    state: Telangana
+    delay: [0.3, 0.6]

@@ -12,8 +12,11 @@ build/
 venv/
 env/
 
-# Data output
+# Data output (runtime scrape results)
 data/
+# But track seed files needed for bootstrap
+!data/training/
+!data/training/dgca_rpto_seed.json
 
 # IDE
 .idea/

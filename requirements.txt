@@ -3,3 +3,4 @@ beautifulsoup4>=4.12
 lxml>=5.0
 PyYAML>=6.0
 pymssql>=2.2
+pydantic>=2.7
