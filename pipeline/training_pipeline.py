@@ -65,6 +65,8 @@ def main() -> None:
     parser.add_argument("--merge-only", action="store_true", help="Only merge existing data (no scraping)")
     parser.add_argument("--diff", action="store_true", help="Show diff against previous merged output")
     parser.add_argument("--site", "-s", help="Scrape a specific site only")
+    parser.add_argument("--post", action="store_true", help="POST ingest payload to backend after pipeline completes")
+    parser.add_argument("--dry-run", action="store_true", help="Build & save payload without POSTing (validates the path)")
     args = parser.parse_args()
 
     config = load_config(args.config)
@@ -133,6 +135,14 @@ def main() -> None:
         quarantined = payload.get("ingest_quarantined", [])
         if quarantined:
             print(f"  ⚠ {len(quarantined)} records quarantined (see logs)")
+
+    # POST to backend if requested
+    if (args.post or args.dry_run) and ingest_payload:
+        from pipeline.sync_to_backend import post_to_backend
+        print("\n" + "─" * 50)
+        print("  Backend Sync")
+        print("─" * 50)
+        post_to_backend(config, ingest_payload, dry_run=args.dry_run)
 
     print("\n" + "═" * 60)
     print("  ✅ Pipeline complete")

@@ -12,11 +12,13 @@ build/
 venv/
 env/
 
-# Data output (runtime scrape results)
-data/
-# But track seed files needed for bootstrap
+# Data output (runtime scrape results — merged/enrichment outputs)
+data/**
+# But track seed + bootstrap files
+!data/
 !data/training/
 !data/training/dgca_rpto_seed.json
+!data/training/dgca_registry_rpto.json
 
 # IDE
 .idea/

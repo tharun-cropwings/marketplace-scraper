@@ -1,0 +1,547 @@
+{
+  "source": "dgca_registry",
+  "scraper": "dgca_registry",
+  "data_source": "dgca_registry",
+  "record_type": "rpto",
+  "scraped_at": "2026-03-21T09:57:39.350495+00:00",
+  "total_records": 53,
+  "records": [
+    {
+      "name": "Aarav Unmanned Systems Private Limited",
+      "city": "Chikkaballapur",
+      "state": "Karnataka",
+      "address": "Shri Jagadguru Chandrasekharanatha Swamiji Institute of Technology, P.B.No 20, BB Rd, Chikkaballapur, Karnataka - 562101",
+      "pin": "562101",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Academy of Carver Aviation Pvt. Ltd.",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "address": "Plot No P-50, MIDC Industrial Area, Near Baramati Airport, Pune - 413133, Maharashtra",
+      "pin": "413133",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Accord Aviation Private Limited",
+      "city": "Nagpur",
+      "state": "Maharashtra",
+      "address": "Survey No.314, Village Gorad, Kalmeshwar, Katol Road, Nagpur, Maharashtra - 441501",
+      "pin": "441501",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Achariya Technologies Private Limited",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "address": "Khasra No 2506, 2507, 1135, Village-Kalwara, Tehsil Sanganer, Jaipur, Rajasthan - 302037",
+      "pin": "302037",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "ACHARYA N.G. RANGA AGRICULTURAL UNIVERSITY (ANGRAU)",
+      "city": "Guntur",
+      "state": "Andhra Pradesh",
+      "address": "Amaravathi Road, Lam, Guntur - 522034",
+      "pin": "522034",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Adani Skill Development Centre",
+      "city": "Multiple",
+      "state": "Multiple",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "AdiSA Drona Private Limited",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Advect Skills Private Limited",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Aerdroids Technology Private Limited",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Aeroaeon Avionics Private Limited",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Aerobot Research and Innovative Engineering Solutions LLP",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "AeroDrone Robotics Private Limited",
+      "city": "Gurugram",
+      "state": "Haryana",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Aerophile Academy Private Limited",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "AeroPioneer Institutes Private Limited",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Aerotech Destination Private Limited",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Alchemist Aviation",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Aman Aviation and Aerospace solution Pvt. Ltd.",
+      "city": "Greater Noida",
+      "state": "Uttar Pradesh",
+      "address": "City Hawks Sports Complex, Opp. ST Thomas College, KP3, Greater Noida, Gautam Buddha Nagar, Uttar Pradesh - 201308",
+      "pin": "201308",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Ambitions Flying Club",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Amtron Drone School by EduRade",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "AVI Drones Tech Solutions Pvt. Ltd.",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "address": "Survey No 125, Koheda Village, Abdullapurmet Revenue Mandal, Rangareddy District, Turkayamjal Municipality - 501511",
+      "pin": "501511",
+      "website": "https://avidrones.in",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Blue Ray Aviation",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Capt Sahil Khurana Aviation Academy",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "CASR RPTO - Dhaksha",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Drone Acharya Udaan LLP",
+      "city": "Nashik",
+      "state": "Maharashtra",
+      "address": "Plot no. 452&452A, Road: Bhosala Military School, Samarth Nagar, Nashik, Shahar - 422005",
+      "pin": "422005",
+      "website": "https://droneacharya.com",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Drone Destination Pvt. Ltd.",
+      "city": "Multiple",
+      "state": "Multiple",
+      "address": "",
+      "pin": "",
+      "website": "https://dronedestination.com",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "DRONETECH SOLUTIONS",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "DroneVerse Aviation Private Limited",
+      "city": "Gurugram",
+      "state": "Haryana",
+      "address": "DPG Degree College, Sector 34, Gurugram, Haryana - 122001",
+      "pin": "122001",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Dronachariya Drone Academy",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Dronier Avigation Private Limited",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Flapone Aviation",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Flytech Aviation Academy",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Fore Institute Of Drone Technology And Research (FIDTR)",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Ganpati Aviation Solutions",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Government Aviation Training Institute (M/s Global Avianautics Ltd.)",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "India Drone Academy (DRONE ACADEMY PVT LTD)",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "address": "5A/6B, H. NO. 7-34/4-A, White Waters, Timberlake Colony, Shaikpet, Tolichowki Road, Hyderabad, Telangana - 500008",
+      "pin": "500008",
+      "website": "https://indiadroneacademy.com",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Indira Gandhi Institute of Aeronautics",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Indira Gandhi Rashtriya Uran Akademi",
+      "city": "Gwalior",
+      "state": "Madhya Pradesh",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Indira Gandhi Rashtriya Uran Akademi (Bhopal)",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Marut DroneTech",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "NeoSky India",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Pavaman Aviation Pvt Ltd",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "address": "",
+      "pin": "",
+      "website": "https://www.pavaman.in",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "PBC's AERO HUB",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Pioneer Flying Academy",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Redbird Flight Training Academy",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Sanskar Dham Campus",
+      "city": "",
+      "state": "",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Shree L R Tiwari College of Aviation (SLRTDC-Aviation)",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "address": "",
+      "pin": "",
+      "website": "https://aviation.slrtdc.in",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Skylark Drones",
+      "city": "Ranchi",
+      "state": "Jharkhand",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Telangana State Aviation Academy",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "address": "Old Airport Road, Near New Bowenpally, Hyderabad - 500011",
+      "pin": "500011",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Terna Public Charitable Trust",
+      "city": "Osmanabad",
+      "state": "Maharashtra",
+      "address": "Solapur Road, Osmanabad - 413501, Maharashtra",
+      "pin": "413501",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "The Bombay Flying Club",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "address": "Juhu Airport, Santacruz (W), Mumbai, Maharashtra",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "The Drone Academy (Nashik)",
+      "city": "Nashik",
+      "state": "Maharashtra",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "Ultimate Energy Resource Private Ltd",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "address": "",
+      "pin": "",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    },
+    {
+      "name": "DroneAcharya Aerial Innovations Pvt. Ltd.",
+      "city": "Nashik",
+      "state": "Maharashtra",
+      "address": "Plot no. 452&452A, Road: Bhosala Military School, Samarth Nagar, Nashik, Shahar - 422005, Maharashtra",
+      "pin": "422005",
+      "website": "https://droneacharya.com",
+      "data_source": "dgca_registry",
+      "last_scraped_at": "2026-03-21T09:57:39.350495+00:00",
+      "approval_status": "approved"
+    }
+  ]
+}

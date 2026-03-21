@@ -16,11 +16,21 @@ project: training
 data_dir: data/training
 
 backend:
-  mode: stub  # stub | api | graphql
-  target: cropwings-rpto
-  output_format: json
-  # api_url: https://cropwings-api.azurewebsites.net/api/training/ingest
-  # api_key_env: CW_SCRAPER_API_KEY
+  # Mode: stub (disk only), api (POST to REST), graphql (future)
+  # In dev, start with stub. Switch to api when the backend endpoint is live.
+  mode: stub
+
+  # REST endpoint base URL (used when mode=api).
+  # Override via CW_BACKEND_API_URL env var.
+  # api_url: https://cropwings-api.azurewebsites.net
+  # api_url: http://localhost:5000   # ← local dev
+
+  # Env var holding the Bearer token (used when mode=api).
+  api_key_env: CW_SCRAPER_API_KEY
+
+  # Request settings
+  timeout: 30
+  verify_ssl: true
 
 categories:
   default: RPTO

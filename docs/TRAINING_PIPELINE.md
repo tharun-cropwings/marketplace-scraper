@@ -165,6 +165,86 @@ Key modules:
 - `models/backend_contract.py` — Pydantic models mirroring .NET entities
 - `pipeline/payload_builder.py` — transforms merged → ingest payloads
 - `pipeline/validate_training.py` — validation & sanity checks
+- `pipeline/backend_client.py` — HTTP client for POSTing to the backend
+
+## Dev Sync — End-to-End Local Workflow
+
+The **dev sync** path lets you run the full scraper → merge → validate → POST
+loop against a local or staging CropWings backend.
+
+### Setup
+
+```bash
+# 1. Clone and create venv
+cd marketplace-scraper
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+# 2. Configure environment
+cp .env.example .env
+# Edit .env:
+#   CW_BACKEND_API_URL=http://localhost:5000   (or your staging URL)
+#   CW_SCRAPER_API_KEY=<your-dev-api-key>
+```
+
+### Run
+
+```bash
+# Full end-to-end: merge + validate + POST to backend
+./scripts/dev_sync.sh
+
+# Dry-run: everything except the actual POST (validates the full path)
+./scripts/dev_sync.sh --dry-run
+
+# Merge only (no POST)
+./scripts/dev_sync.sh --merge-only
+
+# Validate only (no merge, no POST — checks existing payload on disk)
+./scripts/dev_sync.sh --validate-only
+```
+
+### Or run steps manually
+
+```bash
+# Merge existing scrape data
+python -m pipeline.sync_to_backend -c configs/training.yaml --diff
+
+# Validate
+python -m pipeline.validate_training -c configs/training.yaml --emit-payload
+
+# POST to backend (requires mode=api + env vars)
+python -m pipeline.sync_to_backend -c configs/training.yaml --post
+
+# Dry-run POST (saves payload, skips HTTP)
+python -m pipeline.sync_to_backend -c configs/training.yaml --post --dry-run
+```
+
+### Backend Modes
+
+Configured in `configs/training.yaml → backend.mode`:
+
+| Mode | Behavior | When to use |
+|------|----------|-------------|
+| `stub` | Save payload to disk only | Default, safe for dev |
+| `api` | POST JSON to `/api/training/ingest` with Bearer auth | When backend is running |
+| `graphql` | Reserved for HotChocolate mutation | Future |
+
+### Environment Variables
+
+| Variable | Purpose | Example |
+|----------|---------|---------|
+| `CW_BACKEND_API_URL` | Backend base URL (overrides yaml) | `http://localhost:5000` |
+| `CW_SCRAPER_API_KEY` | Bearer token for auth | `dev-local-key-123` |
+
+### Pipeline CLI Flags
+
+| Flag | Description |
+|------|-------------|
+| `--post` | POST ingest payload to backend after pipeline completes |
+| `--dry-run` | Build & save payload without actually POSTing |
+| `--diff` | Show diff against previous merged output |
+| `--merge-only` | Only merge existing data (no scraping) |
+| `--config <path>` | Path to training config YAML |
 
 ## Scheduling
 

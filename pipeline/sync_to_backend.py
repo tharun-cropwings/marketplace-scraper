@@ -263,14 +263,49 @@ def build_backend_payload(config_path: str | Path, run_diff: bool = False) -> di
     return result
 
 
+def post_to_backend(
+    config: dict[str, Any],
+    ingest_payload: Any,
+    *,
+    dry_run: bool = False,
+) -> "SyncResult":
+    """POST the ingest payload to the CropWings backend (or stub).
+
+    Uses ``pipeline.backend_client.BackendClient`` which supports:
+      - ``stub``:  save to disk only (default, safe for dev)
+      - ``api``:   POST to ``/api/training/ingest`` with Bearer auth + retry
+      - ``graphql``: reserved for future HotChocolate mutation support
+
+    Configure via ``configs/training.yaml`` → ``backend:`` section, or via env vars:
+      - ``CW_BACKEND_API_URL`` — full base URL (e.g. https://cropwings-api.azurewebsites.net)
+      - ``CW_SCRAPER_API_KEY`` — Bearer token for auth
+
+    Returns a ``SyncResult`` with success/failure details.
+    """
+    from pipeline.backend_client import BackendClient
+
+    client = BackendClient.from_config(config, dry_run=dry_run)
+    result = client.send(ingest_payload)
+
+    if result.success:
+        print(f"  ✅ Backend sync: {result}")
+    else:
+        print(f"  ❌ Backend sync failed: {result}")
+
+    return result
+
+
 def main() -> None:
     """CLI entry point for the backend sync pipeline."""
     parser = argparse.ArgumentParser(description="Merge & prepare RPTO data for backend sync")
     parser.add_argument("--config", "-c", required=True, help="Path to training YAML config")
     parser.add_argument("--output", "-o", help="Output file path (default: data_dir/merged_rpto.json)")
     parser.add_argument("--diff", action="store_true", help="Show diff against previous merged output")
+    parser.add_argument("--post", action="store_true", help="POST ingest payload to backend (requires backend.mode=api + env vars)")
+    parser.add_argument("--dry-run", action="store_true", help="Build & save payload without actually POSTing")
     args = parser.parse_args()
 
+    config = load_config(args.config)
     payload = build_backend_payload(args.config, run_diff=args.diff)
 
     # Save merged output
@@ -291,11 +326,17 @@ def main() -> None:
     print(f"\n  💾 Merged payload saved → {output_path}")
     print(f"  📊 {payload['total_merged']} records ({payload['total_canonical']} canonical + {payload['total_enrichment']} enrichment)")
 
-    # Also save backend ingest payload
+    # Save backend ingest payload
     ingest_payload = payload.get("ingest_payload")
     if ingest_payload:
         ingest_path = Path(payload["data_dir"]) / "backend_ingest_payload.json"
         save_ingest_payload(ingest_payload, ingest_path)
+
+    # POST to backend if requested
+    if (args.post or args.dry_run) and ingest_payload:
+        post_to_backend(config, ingest_payload, dry_run=args.dry_run)
+    elif args.post and not ingest_payload:
+        print("  ⚠ No ingest payload to POST — merge may have produced 0 records.")
 
 
 if __name__ == "__main__":
